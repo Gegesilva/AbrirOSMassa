@@ -153,7 +153,7 @@ function badgesContadores($row, $prefixo, $somenteDois = false) {
               <div class="info-card"><h6>OS de revisão</h6><p>OS: <?= h($row['OsCodigo']) ?></p><p>Técnico: <?= h($row['Tecnico']) ?></p><p>Status: <?= h($row['StatusOS']) ?></p></div>
             <?php elseif ($tipoOS === 'preventiva'): ?>
               <div class="info-card location-card"><h6>Localização</h6><p><?= h($row['Cidade']) ?> - <?= h($row['Estado']) ?></p><p><?= h($row['Bairro']) ?></p></div>
-              <div class="info-card counter-card"><h6>Última leitura <small><?= dataBr($row['UltimaData']) ?></small></h6><?= badgesContadores($row, 'Ultima') ?></div>
+              <div class="info-card counter-card"><h6>Última leitura</h6><?= badgesContadores($row, 'Ultima') ?><?php if ($row['UltimaData'] instanceof DateTime): ?><p class="counter-date">Data: <?= dataBr($row['UltimaData']) ?></p><?php endif; ?></div>
               <div class="info-card counter-card">
                 <h6>Última preventiva</h6>
                 <?php if (empty($row['OsCodigo'])): ?>
@@ -175,11 +175,12 @@ function badgesContadores($row, $prefixo, $somenteDois = false) {
               </div>
             <?php else: ?>
               <div class="info-card location-card"><h6>Localização</h6><p><?= h($row['Cidade']) ?> - <?= h($row['Estado']) ?></p><p><?= h($row['Bairro']) ?></p></div>
-              <div class="info-card counter-card"><h6>Última captura Orbix <small><?= dataBr($row['OrbixData']) ?></small></h6><?= badgesContadores($row, 'Orbix') ?></div>
-              <div class="info-card counter-card"><h6>Última leitura <small><?= dataBr($row['DataLeitura']) ?></small></h6><?= badgesContadores($row, 'Leitura') ?></div>
+              <div class="info-card counter-card"><h6>Última captura Orbix</h6><?= badgesContadores($row, 'Orbix') ?><?php if ($row['OrbixData'] instanceof DateTime): ?><p class="counter-date">Data: <?= dataBr($row['OrbixData']) ?></p><?php endif; ?></div>
+              <div class="info-card counter-card"><h6>Última leitura</h6><?= badgesContadores($row, 'Leitura') ?><?php if ($row['DataLeitura'] instanceof DateTime): ?><p class="counter-date">Data: <?= dataBr($row['DataLeitura']) ?></p><?php endif; ?></div>
               <div class="info-card counter-card">
-                <h6>Última OS de aferição <small><?= dataBr($row['OsData']) ?></small></h6>
+                <h6>Última OS de aferição</h6>
                 <?= badgesContadores($row, 'Os', true) ?>
+                <?php if ($row['OsData'] instanceof DateTime): ?><p class="counter-date">Data: <?= dataBr($row['OsData']) ?></p><?php endif; ?>
                 <p>OS: <?= h($row['OsCodigo']) ?></p>
               </div>
             <?php endif; ?>
