@@ -190,3 +190,18 @@ if ($consultaSolicitada && $tipoOS === 'afericao') {
         'os_abertas' => (int)$rowTotais['OsAbertas']
     ];
 }
+
+if ($consultaSolicitada && $tipoOS === 'revisao') {
+    $osAbertas = 0;
+    foreach ($equipamentos as $equipamento) {
+        if (!empty($equipamento['OsCodigo']) && $equipamento['OsFechamento'] === null) {
+            $osAbertas++;
+        }
+    }
+    $totais = [
+        'equipamentos' => count($equipamentos),
+        'aferidos' => 0,
+        'nao_aferidos' => count($equipamentos) - $osAbertas,
+        'os_abertas' => $osAbertas
+    ];
+}

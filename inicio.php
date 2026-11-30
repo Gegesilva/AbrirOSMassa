@@ -57,12 +57,12 @@ function badgesContadores($row, $prefixo, $somenteDois = false) {
     <form action="logout.php" method="POST" class="logout-form" data-no-loading>
       <button type="submit" class="btn logout-button" aria-label="Sair do sistema">Sair</button>
     </form>
-    <?php if ($tipoOS === 'afericao' && $consultaSolicitada): ?>
+    <?php if ($tipoOS !== 'preventiva' && $consultaSolicitada): ?>
       <div class="container-fluid px-3 text-start">
         <div class="d-inline-flex flex-wrap gap-2 my-1">
           <span class="badge rounded-pill bg-light text-primary"><strong>Equipamentos:</strong> <?= $totais['equipamentos'] ?></span>
-          <span class="badge rounded-pill bg-light text-primary"><strong>Aferidos:</strong> <?= $totais['aferidos'] ?></span>
-          <span class="badge rounded-pill bg-light text-primary"><strong>Não aferidos:</strong> <?= $totais['nao_aferidos'] ?></span>
+          <span class="badge rounded-pill bg-light text-primary"><strong><?= $tipoOS === 'afericao' ? 'Aferidos' : 'Disponíveis' ?>:</strong> <?= $tipoOS === 'afericao' ? $totais['aferidos'] : $totais['nao_aferidos'] ?></span>
+          <span class="badge rounded-pill bg-light text-primary"><strong><?= $tipoOS === 'afericao' ? 'Não aferidos' : 'Bloqueados' ?>:</strong> <?= $tipoOS === 'afericao' ? $totais['nao_aferidos'] : $totais['os_abertas'] ?></span>
           <span class="badge rounded-pill bg-light text-primary"><strong>OS abertas:</strong> <?= $totais['os_abertas'] ?></span>
         </div>
       </div>

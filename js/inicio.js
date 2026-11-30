@@ -22,12 +22,56 @@ function ocultarCarregamento() {
 document.addEventListener('DOMContentLoaded', function () {
     modalInstance = new bootstrap.Modal(document.getElementById('modalTecnico'));
     document.querySelectorAll('form:not([data-no-loading])').forEach(function (formulario) {
-        formulario.addEventListener('submit', function () { mostrarCarregamento('Aplicando filtros...'); });
+        formulario.addEventListener('submit', function (event) {
+            if (formulario.id === 'filterForm' && !validarFiltrosObrigatorios(formulario)) {
+                event.preventDefault();
+                return;
+            }
+            mostrarCarregamento('Aplicando filtros...');
+        });
     });
     atualizarSelecao();
 });
 
 window.addEventListener('pageshow', ocultarCarregamento);
+
+function validarFiltrosObrigatorios(formulario) {
+    const tipo = document.body.dataset.tipoOs;
+    const valor = function (id) {
+        const campo = formulario.querySelector('#' + id);
+        return campo ? campo.value.trim() : '';
+    };
+    const focar = function (id) {
+        const campo = formulario.querySelector('#' + id);
+        if (campo) campo.focus();
+    };
+
+    if (tipo === 'afericao' && valor('mesFiltro') === '') {
+        alert('Informe o mês de referência para consultar a OS de aferição.');
+        focar('mesFiltro');
+        return false;
+    }
+
+    if (tipo === 'preventiva' && valor('modeloFiltro') === '' && valor('contratoFiltro') === '') {
+        alert('Para consultar a OS preventiva, informe o modelo ou o contrato.');
+        focar('modeloFiltro');
+        return false;
+    }
+
+    if (tipo === 'revisao' && valor('modeloFiltro') === '' && valor('situacaoFiltro') === '') {
+        alert('Para consultar a revisão interna, informe o modelo ou a situação.');
+        focar('modeloFiltro');
+        return false;
+    }
+
+    if (tipo === 'afericao' && valor('contratoFiltro') === '' && valor('situacaoFiltro') === '') {
+        alert('Para consultar a OS de aferição, informe o contrato ou a situação.');
+        focar('contratoFiltro');
+        return false;
+    }
+
+    return true;
+}
 
 function alternarFiltros() {
     document.querySelector('.workspace').classList.toggle('filters-collapsed');
